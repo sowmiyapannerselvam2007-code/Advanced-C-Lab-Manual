@@ -15,14 +15,47 @@ Else
 6.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-// Type your code here
+struct eligible {
+    int age;
+    char n[50];
+};
 
+int main() {
+    int count, i;
+
+    printf("Enter number of persons: ");
+    scanf("%d", &count);
+
+    struct eligible e[count];
+
+    for (i = 0; i < count; i++) {
+        printf("\nPerson %d\n", i + 1);
+        printf("Enter name: ");
+        scanf(" %49[^\n]", e[i].n);
+        printf("Enter age: ");
+        scanf("%d", &e[i].age);
+    }
+
+    printf("\n--- Vaccine Eligibility Report (Age > 6) ---\n");
+    for (i = 0; i < count; i++) {
+        printf("Name: %s | Age: %d | ", e[i].n, e[i].age);
+        if (e[i].age <= 6) {
+            printf("Vaccine Eligibility: No\n");
+        } else {
+            printf("Vaccine Eligibility: Yes\n");
+        }
+    }
+
+    return 0;
+}
+```
 
 Output:
 
-// paste the output screenshot
-
+<img width="372" height="217" alt="Screenshot 2026-12-30 215051" src="https://github.com/user-attachments/assets/31764940-c264-4afa-be4b-2b9af335a40e" />
 
 Result:
 Thus, the program is verified successfully.
