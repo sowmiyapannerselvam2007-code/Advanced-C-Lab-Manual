@@ -54,8 +54,8 @@ int main() {
 ```
 
 Output:
+<img width="560" height="551" alt="Screenshot 2026-12-30 215406" src="https://github.com/user-attachments/assets/e3e4d774-2f1a-431f-89c1-a92beb68dd85" />
 
-<img width="372" height="217" alt="Screenshot 2026-12-30 215051" src="https://github.com/user-attachments/assets/31764940-c264-4afa-be4b-2b9af335a40e" />
 
 Result:
 Thus, the program is verified successfully.
