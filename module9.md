@@ -426,6 +426,5 @@ int main()
 Output:
 <img width="317" height="275" alt="Screenshot 2026-12-30 224846" src="https://github.com/user-attachments/assets/dd7b08d9-54ac-436e-84aa-be23944c6cb1" />
 
- 
 Result:
 Thus, the function that deletes an element from a queue implemented using an array is verified successfully.
