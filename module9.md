@@ -82,8 +82,10 @@ int main()
 }
 ```
 
+
 Output:
 <img width="402" height="390" alt="Screenshot 2026-12-30 224124" src="https://github.com/user-attachments/assets/59c27c69-23e6-4601-aee6-530f5ccc3d7b" />
+
 
 Result:
 Thus, the program to display stack elements using an array is verified successfully.
