@@ -15,20 +15,64 @@ Algorithm:
 4.	Exit the program.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n;
 
+    printf("Enter a number: ");
+    scanf("%d", &n);
 
+    switch(n)
+    {
+        case 1:
+            printf("seventy one");
+            break;
 
+        case 2:
+            printf("seventy two");
+            break;
+
+        case 3:
+            printf("seventy three");
+            break;
+
+        case 4:
+            printf("seventy four");
+            break;
+
+        case 5:
+            printf("seventy five");
+            break;
+
+        case 6:
+            printf("seventy six");
+            break;
+
+        case 7:
+            printf("seventy seven");
+            break;
+
+        case 8:
+            printf("seventy eight");
+            break;
+
+        case 9:
+            printf("seventy nine");
+            break;
+
+        default:
+            printf("Greater than 9");
+    }
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
-
+<img width="273" height="71" alt="Screenshot 2026-12-30 220715" src="https://github.com/user-attachments/assets/c7c94103-951c-4bd0-9796-6e42a0fef48f" />
 
 
 Result:
@@ -46,20 +90,39 @@ Algorithm:
 6.	End
  
 Program:
+```
+#include <stdio.h>
+#include <string.h>
 
-//type your code here
+int main()
+{
+    char a[50];
+    int h, i, c;
 
+    printf("Enter the string: ");
+    scanf("%s", a);
 
+    for(h = 0; h <= 3; h++)
+    {
+        c = 0;
 
+        for(i = 0; i < strlen(a); i++)
+        {
+            if(a[i] == h + '0')
+            {
+                c++;
+            }
+        }
+
+        printf("%d ", c);
+    }
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
-
+<img width="375" height="112" alt="Screenshot 2026-12-30 220811" src="https://github.com/user-attachments/assets/9d858d84-5e75-4b2b-8741-98410348bda0" />
 
 
 Result:
@@ -83,20 +146,66 @@ Free the memory allocated for each string in s Free the memory allocated for s
 7.	End
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-//type your code here
+void swap(char *x, char *y)
+{
+    char temp;
+    temp = *x;
+    *x = *y;
+    *y = temp;
+}
 
+void permute(char *str, int l, int r)
+{
+    int i;
 
+    if(l == r)
+    {
+        printf("%s\n", str);
+    }
+    else
+    {
+        for(i = l; i <= r; i++)
+        {
+            swap((str + l), (str + i));
+            permute(str, l + 1, r);
+            swap((str + l), (str + i));
+        }
+    }
+}
+
+int main()
+{
+    char *s;
+
+    s = (char *)malloc(100 * sizeof(char));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter a string: ");
+    scanf("%s", s);
+
+    printf("Permutations are:\n");
+
+    permute(s, 0, strlen(s) - 1);
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 Output:
-
-
-//paste your output here
-
-
-
-
+<img width="257" height="275" alt="Screenshot 2026-12-30 220908" src="https://github.com/user-attachments/assets/828119d5-7eac-45b6-ab70-e7965be0e6a4" />
 
 
 Result:
@@ -116,20 +225,45 @@ Algorithm:
 7.	End
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    int n, i, j, min, len;
 
+    printf("Enter the value of n: ");
+    scanf("%d", &n);
 
+    len = n * 2 - 1;
 
+    for(i = 0; i < len; i++)
+    {
+        for(j = 0; j < len; j++)
+        {
+            min = i;
+
+            if(j < min)
+                min = j;
+
+            if(len - 1 - i < min)
+                min = len - 1 - i;
+
+            if(len - 1 - j < min)
+                min = len - 1 - j;
+
+            printf("%d ", n - min);
+        }
+
+        printf("\n");
+    }
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
-
+<img width="316" height="277" alt="Screenshot 2026-12-30 220956" src="https://github.com/user-attachments/assets/b48d0306-2d0e-42d9-b4ce-a430454c4500" />
 
 
 Result:
@@ -155,19 +289,33 @@ o	Call the square() function and display the result.
 5.	End.
 
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int square()
+{
+    int n;
 
+    printf("Enter a number: ");
+    scanf("%d", &n);
 
+    return n * n;
+}
 
+int main()
+{
+    int result;
+
+    result = square();
+
+    printf("Square = %d", result);
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
+<img width="247" height="155" alt="Screenshot 2026-12-30 221135" src="https://github.com/user-attachments/assets/320402e4-c51e-4d50-9054-8d25af7b6167" />
 
 
 
