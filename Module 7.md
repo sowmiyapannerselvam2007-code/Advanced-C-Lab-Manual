@@ -15,13 +15,43 @@ Else
 6.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+struct eligible
+{
+    int age;
+    char n[50];
+};
+
+int main()
+{
+    struct eligible e;
+
+    printf("Enter Name: ");
+    scanf("%s", e.n);
+
+    printf("Enter Age: ");
+    scanf("%d", &e.age);
+
+    if(e.age <= 6)
+    {
+        printf("Vaccine Eligibility: No");
+    }
+    else
+    {
+        printf("Vaccine Eligibility: Yes\n");
+        printf("Name: %s\n", e.n);
+        printf("Age: %d", e.age);
+    }
+
+    return 0;
+}
+```
 
 
 Output:
-
-//paste your output here
+<img width="372" height="217" alt="Screenshot 2026-12-30 215051" src="https://github.com/user-attachments/assets/557882f5-ed79-4d09-8370-1cc0da221012" />
 
 
 Result:
@@ -43,19 +73,66 @@ Algorithm:
 7.	Return 0
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *p;
+    char name[50];
 
+    printf("Enter the file name: ");
+    scanf("%s", name);
 
+    printf("File %s created successfully\n", name);
 
+    p = fopen(name, "w");
+
+    if(p == NULL)
+    {
+        printf("Error in opening file");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}#include <stdio.h>
+
+int main()
+{
+    FILE *p;
+    char name[50];
+
+    printf("Enter the file name: ");
+    scanf("%s", name);
+
+    printf("File %s created successfully\n", name);
+
+    p = fopen(name, "w");
+
+    if(p == NULL)
+    {
+        printf("Error in opening file");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    fclose(p);
+
+    printf("File closed successfully");
+
+    return 0;
+}
+```
 
 Output:
-
-
-//paste your output here
-
-
-
+<img width="416" height="302" alt="Screenshot 2026-12-30 215942" src="https://github.com/user-attachments/assets/9634881f-895e-4e62-9dff-b28578e289a5" />
 
 Result:
 Thus, the program is verified successfully
@@ -85,26 +162,108 @@ Use scanf to input the file name into the name array.
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct subject
+{
+    char name[50];
+    int marks;
+};
 
+int main()
+{
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    struct subject *s;
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Details\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Subject Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct subject
+{
+    char name[50];
+    int marks;
+};
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    struct subject *s;
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Details\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Subject Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 
 Output:
-
-
-//paste your output here
-
-
-
-
-
-
-
-
-
-
+<img width="462" height="537" alt="Screenshot 2026-12-30 220032" src="https://github.com/user-attachments/assets/f436c562-9294-41b7-ac76-0aa8b44e2bea" />
 
 Result:
 Thus, the program is verified successfully
@@ -132,21 +291,51 @@ Use scanf to input the file name into the name array and the number of strings i
 5.	Return 0 to indicate successful program execution.
  
 Program:
+```
+#include <stdio.h>
 
-//type your code here
+int main()
+{
+    FILE *p;
+    char name[50], text[100];
+    int num, i;
 
+    printf("Enter the file name: ");
+    scanf("%s", name);
 
+    printf("Enter number of strings: ");
+    scanf("%d", &num);
 
+    p = fopen(name, "w");
+
+    if(p == NULL)
+    {
+        printf("Error in opening file");
+        return 1;
+    }
+
+    printf("File opened successfully\n");
+
+    getchar();
+
+    for(i = 0; i < num; i++)
+    {
+        printf("Enter text %d: ", i + 1);
+        fgets(text, sizeof(text), stdin);
+        fputs(text, p);
+    }
+
+    fclose(p);
+
+    printf("Data added successfully");
+
+    return 0;
+}
+```
 
 Output:
 
-
-//paste your output here
-
-
-
-
-
+<img width="533" height="325" alt="Screenshot 2026-12-30 220404" src="https://github.com/user-attachments/assets/f1475446-d02c-4559-93f0-f68df3fdf65f" />
 
 Result:
 Thus, the program is verified successfully
@@ -186,21 +375,107 @@ Algorithm:
 13.End the program by returning 0.
 
 Program:
+```
+#include <stdio.h>
+#include <stdlib.h>
 
-//type your code here
+struct subject
+{
+    char name[50];
+    int marks;
+};
 
+int main()
+{
+    int n, i;
 
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    struct subject *s;
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Details\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Subject Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+
+#include <stdio.h>
+#include <stdlib.h>
+
+struct subject
+{
+    char name[50];
+    int marks;
+};
+
+int main()
+{
+    int n, i;
+
+    printf("Enter number of subjects: ");
+    scanf("%d", &n);
+
+    struct subject *s;
+
+    s = (struct subject *)malloc(n * sizeof(struct subject));
+
+    if(s == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Enter subject name: ");
+        scanf("%s", s[i].name);
+
+        printf("Enter marks: ");
+        scanf("%d", &s[i].marks);
+    }
+
+    printf("\nStudent Details\n");
+
+    for(i = 0; i < n; i++)
+    {
+        printf("Subject Name: %s\n", s[i].name);
+        printf("Marks: %d\n", s[i].marks);
+    }
+
+    free(s);
+
+    return 0;
+}
+```
 
 
 Output:
-
-
-//paste your output here
-
-
-
-
-
+<img width="407" height="538" alt="Screenshot 2026-12-30 220306" src="https://github.com/user-attachments/assets/9514c1c4-2ed5-4ff9-8a52-cb3d4b14025f" />
 
 Result:
 Thus, the program is verified successfully
